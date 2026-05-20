@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/A%20D%20V%20A%20N%20C%20E/Untitle7d-1.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Ejercicios Matemáticos</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:30px;
+background:#f4f4f4;
+}
+
+.caja{
+background:white;
+padding:20px;
+margin-bottom:30px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+width:400px;
+}
+
+input{
+display:block;
+margin:10px 0;
+padding:8px;
+width:95%;
+}
+
+button{
+padding:10px;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:darkblue;
+}
+
+.resultado{
+background:#dff0d8;
+padding:10px;
+border-radius:5px;
+margin-top:15px;
+font-size:20px;
+font-weight:bold;
+color:green;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="caja">
+
+<h1>Transferencia de calor</h1>
+
+<input type="number" id="t0" placeholder="Temperatura inicial">
+
+<input type="number" id="ts" placeholder="Temperatura ambiente">
+
+<input type="number" id="k" placeholder="Constante">
+
+<input type="number" id="t" placeholder="Tiempo">
+
+<button onclick="calor()">
+
+Generar
+
+</button>
+
+<div class="resultado" id="r1">
+
+Temperatura final: 0
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="caja">
+
+<h1>Combinaciones</h1>
+
+<input type="number" id="n1" placeholder="n1">
+
+<input type="number" id="r11" placeholder="r1">
+
+<input type="number" id="n2" placeholder="n2">
+
+<input type="number" id="r22" placeholder="r2">
+
+<button onclick="comb()">
+
+Generar
+
+</button>
+
+<div class="resultado" id="r2">
+
+Total: 0
+
+</div>
+
+</div>
+
+
+
+
+
+<script>
+
+function calor(){
+
+let T0=
+Number(document.getElementById("t0").value);
+
+let Ts=
+Number(document.getElementById("ts").value);
+
+let k=
+Number(document.getElementById("k").value);
+
+let t=
+Number(document.getElementById("t").value);
+
+let r=
+
+Ts+(T0-Ts)*Math.exp(-k*t);
+
+r=Math.round(r);
+
+document.getElementById("r1").innerHTML=
+
+"Temperatura final: "
+
++
+
+r;
+
+}
+
+
+
+
+
+function fact(n){
+
+let f=1;
+
+for(let i=1;i<=n;i++){
+
+f=f*i;
+
+}
+
+return f;
+
+}
+
+
+
+function comb(){
+
+let n1=
+Number(document.getElementById("n1").value);
+
+let r1=
+Number(document.getElementById("r11").value);
+
+let n2=
+Number(document.getElementById("n2").value);
+
+let r2=
+Number(document.getElementById("r22").value);
+
+let c1=
+
+fact(n1)/(fact(r1)*fact(n1-r1));
+
+let c2=
+
+fact(n2)/(fact(r2)*fact(n2-r2));
+
+let total=
+c1*c2;
+
+document.getElementById("r2").innerHTML=
+
+"Total: "
+
++
+
+total;
+
+}
+
+</script>
+
+
+</body></html>
